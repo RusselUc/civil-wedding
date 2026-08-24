@@ -1,0 +1,254 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+---
+
+<Layout title="¡Nos casamos! — Adolfo & Diana">
+  <main class="snap-container" id="snap-container">
+
+    <!-- Sección 1: Portada — estilo original Stitch -->
+    <section class="snap-section relative flex flex-col justify-center items-center p-8 bg-soft-blush">
+      <!-- Imagen de fondo igual al diseño Stitch -->
+      <div class="absolute inset-0 z-0">
+        <img
+          class="w-full h-full object-cover opacity-30 mix-blend-multiply"
+          src="/images/hero-beach.jpg"
+          alt="Romántico atardecer"
+        />
+      </div>
+
+      <div class="z-20 text-center max-w-md mx-auto space-y-6">
+        <!-- Corazón filled igual al diseño Stitch -->
+        <span
+          class="material-symbols-outlined text-primary-container text-4xl mb-4 opacity-80 block"
+          style="font-variation-settings: 'FILL' 1;"
+        >favorite</span>
+
+        <!-- Nombres en lugar de la frase del diseño original -->
+        <div class="space-y-0">
+          <p class="font-['Work_Sans'] text-[11px] tracking-[0.3em] font-semibold text-primary uppercase opacity-80">
+            ¡Nos casamos!
+          </p>
+          <h1 class="font-['Playfair_Display'] text-[52px] leading-[58px] tracking-[-0.01em] text-primary italic font-light">
+            Adolfo & Diana
+          </h1>
+        </div>
+
+        <!-- Línea divisora igual al diseño Stitch: w-12, h-[1px], opacity-50 -->
+        <div class="w-12 h-[1px] bg-primary mx-auto mt-8 opacity-50"></div>
+
+        <div class="space-y-1 pt-1">
+          <p class="font-['Playfair_Display'] text-[15px] leading-[24px] text-primary italic opacity-90">
+            "Dios todo lo hizo hermoso a su tiempo"
+          </p>
+          <p class="font-['Work_Sans'] text-[11px] tracking-[0.18em] text-outline uppercase">
+            Eclesiastés 3:11
+          </p>
+        </div>
+      </div>
+
+      <!-- Swipe hint igual al diseño Stitch -->
+      <div class="absolute bottom-24 w-full flex justify-center z-20 animate-bounce text-outline">
+        <span class="material-symbols-outlined">swipe_left</span>
+      </div>
+    </section>
+
+    <!-- Sección 2: Cita de amor -->
+    <section class="snap-section relative flex flex-col justify-center items-center p-8 bg-paper-white">
+      <div class="z-20 text-center max-w-sm space-y-10">
+        <span
+          class="material-symbols-outlined text-primary-container text-4xl opacity-80 block"
+          style="font-variation-settings: 'FILL' 1;"
+        >favorite</span>
+
+        <p class="font-['Playfair_Display'] text-[26px] leading-[38px] text-primary italic font-normal">
+          "Quien ama nunca se rinde, pero soporta todo con fe, esperanza y paciencia."
+        </p>
+
+        <div class="w-10 h-px bg-outline-variant mx-auto"></div>
+
+        <div class="space-y-1">
+          <p class="font-['Work_Sans'] text-[11px] tracking-[0.2em] text-outline uppercase">
+            Celebra con nosotros
+          </p>
+          <p class="font-['Playfair_Display'] text-[20px] text-on-surface">
+            nuestra ceremonia civil
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Fecha y Cuenta regresiva -->
+    <section class="snap-section relative flex flex-col justify-center items-center p-8 bg-soft-blush">
+      <div class="z-20 text-center w-full max-w-sm space-y-12">
+        <div class="space-y-3">
+          <p class="font-['Work_Sans'] text-[11px] tracking-[0.25em] font-semibold text-secondary uppercase">
+            La fecha
+          </p>
+          <h2 class="font-['Playfair_Display'] text-[42px] leading-[48px] text-on-surface">
+            Octubre 3
+          </h2>
+          <p class="font-['Playfair_Display'] text-[18px] text-on-surface-variant italic">
+            Sábado · 12:00 PM
+          </p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4" id="countdown">
+          <div class="flex flex-col items-center">
+            <span id="days" class="font-['Playfair_Display'] text-[40px] leading-[48px] text-primary">00</span>
+            <span class="font-['Work_Sans'] text-[10px] tracking-[0.12em] font-semibold text-outline mt-1 uppercase">Días</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span id="hours" class="font-['Playfair_Display'] text-[40px] leading-[48px] text-primary">00</span>
+            <span class="font-['Work_Sans'] text-[10px] tracking-[0.12em] font-semibold text-outline mt-1 uppercase">Hrs</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span id="minutes" class="font-['Playfair_Display'] text-[40px] leading-[48px] text-primary">00</span>
+            <span class="font-['Work_Sans'] text-[10px] tracking-[0.12em] font-semibold text-outline mt-1 uppercase">Min</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span id="seconds" class="font-['Playfair_Display'] text-[40px] leading-[48px] text-primary">00</span>
+            <span class="font-['Work_Sans'] text-[10px] tracking-[0.12em] font-semibold text-outline mt-1 uppercase">Seg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Lugar -->
+    <section class="snap-section relative flex flex-col justify-center items-center p-8 bg-surface">
+      <div class="w-full max-w-sm z-20 space-y-6 glass-panel p-8 rounded-2xl shadow-card relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-soft-blush rounded-bl-full -mr-16 -mt-16 opacity-50"></div>
+
+        <div class="text-center space-y-4 relative z-10">
+          <span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+
+          <div>
+            <p class="font-['Work_Sans'] text-[11px] tracking-[0.2em] font-semibold text-secondary uppercase mb-2">
+              Dónde nos encontramos
+            </p>
+            <h2 class="font-['Playfair_Display'] text-[28px] leading-[36px] text-on-surface">
+              Casa de los padres<br/>de la novia
+            </h2>
+          </div>
+
+          <div class="py-2 space-y-2">
+            <p class="font-['Work_Sans'] text-[16px] leading-[24px] text-on-surface-variant">
+              Cac-cheito, Champotón
+            </p>
+            <p class="font-['Work_Sans'] text-[14px] leading-[20px] text-outline italic">
+              Domicilio conocido
+            </p>
+          </div>
+
+          <div class="w-8 h-px bg-outline-variant mx-auto"></div>
+
+          <p class="font-['Playfair_Display'] text-[15px] text-on-surface-variant italic">
+            Sábado 3 de Octubre · 12:00 PM
+          </p>
+        </div>
+
+        <a
+          href="https://www.google.com/maps/place/Papeleria+Yuliana/@19.0527692,-90.4101368,19.5z/data=!4m14!1m7!3m6!1s0x85f7bbf61ceb44a5:0x768c72e3a2338d32!2sChaccheito+papeler%C3%ADa+aurias!8m2!3d19.0512212!4d-90.40737!16s%2Fg%2F11r2pr_kyn!3m5!1s0x85f7bb0053e84feb:0x5623a64aac2ae027!8m2!3d19.052946!4d-90.410147!16s%2Fg%2F11yjvl7zc8?entry=ttu&g_ep=EgoyMDI2MDcyMi4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full bg-primary text-paper-white font-['Work_Sans'] text-[11px] tracking-[0.15em] font-semibold py-4 rounded-full hover:bg-accent-rose transition-colors flex items-center justify-center gap-2 shadow-rose-glow uppercase"
+        >
+          <span class="material-symbols-outlined text-[18px]">map</span>
+          Cómo llegar
+        </a>
+      </div>
+    </section>
+
+    <!-- Sección 5: Gracias -->
+    <section class="snap-section relative flex flex-col justify-center items-center p-8 bg-paper-white">
+      <div class="absolute inset-0 z-0">
+        <img
+          class="w-full h-full object-cover opacity-10"
+          src="/images/hero-beach.jpg"
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
+
+      <div class="z-20 text-center max-w-sm space-y-8 glass-panel p-10 rounded-2xl border-t border-soft-blush">
+        <span
+          class="material-symbols-outlined text-primary text-3xl block"
+          style="font-variation-settings: 'FILL' 1;"
+        >favorite</span>
+
+        <h2 class="font-['Playfair_Display'] text-[38px] leading-[46px] text-primary">
+          Gracias
+        </h2>
+
+        <div class="w-8 h-px bg-secondary mx-auto"></div>
+
+        <p class="font-['Work_Sans'] text-[17px] leading-[28px] text-on-surface-variant">
+          Gracias por ser parte de este día especial. Tu presencia hace este momento aún más hermoso.
+        </p>
+
+        <p class="font-['Playfair_Display'] text-[22px] leading-[32px] text-secondary italic">
+          — Adolfo & Diana
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Indicadores de puntos -->
+  <div class="fixed bottom-8 left-0 w-full flex justify-center gap-3 z-50 pointer-events-none">
+    {[0, 1, 2, 3, 4].map((i) => (
+      <div
+        class={`w-2 h-2 rounded-full transition-all duration-300 indicator-dot ${i === 0 ? 'bg-primary active' : 'bg-outline-variant'}`}
+        data-index={i}
+      />
+    ))}
+  </div>
+</Layout>
+
+<script>
+  // Countdown hacia el Sábado 3 de Octubre 2026 a las 12:00 PM
+  const weddingDate = new Date('2026-10-03T12:00:00');
+
+  function pad(n: number): string {
+    return String(n).padStart(2, '0');
+  }
+
+  function updateCountdown() {
+    const diff = weddingDate.getTime() - Date.now();
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    if (diff <= 0) {
+      [daysEl, hoursEl, minutesEl, secondsEl].forEach(el => { if (el) el.textContent = '00'; });
+      return;
+    }
+
+    const days    = Math.floor(diff / 864e5);
+    const hours   = Math.floor((diff % 864e5) / 36e5);
+    const minutes = Math.floor((diff % 36e5) / 6e4);
+    const seconds = Math.floor((diff % 6e4) / 1e3);
+
+    if (daysEl)    daysEl.textContent    = pad(days);
+    if (hoursEl)   hoursEl.textContent   = pad(hours);
+    if (minutesEl) minutesEl.textContent = pad(minutes);
+    if (secondsEl) secondsEl.textContent = pad(seconds);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Indicadores de sección activa
+  const container = document.getElementById('snap-container');
+  const dots = document.querySelectorAll<HTMLElement>('.indicator-dot');
+
+  container?.addEventListener('scroll', () => {
+    const index = Math.round(container.scrollLeft / window.innerWidth);
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('bg-primary', i === index);
+      dot.classList.toggle('bg-outline-variant', i !== index);
+    });
+  }, { passive: true });
+</script>
