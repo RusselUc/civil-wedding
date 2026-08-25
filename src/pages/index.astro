@@ -120,7 +120,7 @@ import '../styles/global.css';
         </div>
       </div>
       <div class="absolute bottom-24 w-full flex justify-center z-20 animate-bounce text-outline">
-        <span class="material-symbols-outlined">swipe_left</span>
+        <span class="material-symbols-outlined">swipe_down</span>
       </div>
     </section>
 
@@ -214,8 +214,8 @@ import '../styles/global.css';
 
   </main>
 
-  <!-- Indicadores -->
-  <div class="fixed bottom-8 left-0 w-full flex justify-center gap-3 z-50 pointer-events-none">
+  <!-- Indicadores verticales — lado derecho -->
+  <div class="fixed right-4 top-1/2 -translate-y-1/2 flex flex-col gap-3 z-50 pointer-events-none">
     {[0,1,2,3,4].map((i) => (
       <div class={`w-2 h-2 rounded-full transition-all duration-300 indicator-dot ${i===0?'bg-primary':'bg-outline-variant'}`} data-index={i}/>
     ))}
@@ -340,7 +340,7 @@ import '../styles/global.css';
   const sc = document.getElementById('snap-container')!;
   const dots = document.querySelectorAll<HTMLElement>('.indicator-dot');
   sc.addEventListener('scroll', () => {
-    const idx = Math.round(sc.scrollLeft / window.innerWidth);
+    const idx = Math.round(sc.scrollTop / window.innerHeight);
     dots.forEach((d, i) => {
       d.classList.toggle('bg-primary', i === idx);
       d.classList.toggle('bg-outline-variant', i !== idx);
