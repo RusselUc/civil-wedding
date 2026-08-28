@@ -14,3 +14,4 @@
 {"message":"[200] / 10ms","label":null,"level":"info"}
 {"message":"[console.error] Astro Error while running audit's match function: TypeError: Failed to fetch","label":"vite","level":"error"}
 {"message":"[console.error] Astro Error while running audit's match function: TypeError: Failed to fetch","label":"vite","level":"error"}
+{"message":"src/pages/index.astro","label":"watch","level":"info"}
