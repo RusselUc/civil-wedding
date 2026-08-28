@@ -1,41 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/global.css';
-
-function hexToRgb(hex: string) {
-  const n = parseInt(hex.replace('#', ''), 16);
-  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
-}
-
-function hexToHsl(hex: string) {
-  const n = parseInt(hex.replace('#', ''), 16);
-  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b);
-  let h = 0, s = 0;
-  const l = (max + min) / 2;
-  if (max !== min) {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-      case g: h = (b - r) / d + 2; break;
-      default: h = (r - g) / d + 4;
-    }
-    h /= 6;
-  }
-  return `${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%`;
-}
-
-const dressCodePalette = [
-  { name: 'Fresa', hex: '#FF5A4E' },
-  { name: 'Magenta', hex: '#C2185B' },
-  { name: 'Fucsia', hex: '#F02FA0' },
-  { name: 'Chicle', hex: '#F4429C' },
-  { name: 'Sandía', hex: '#FB7A87' },
-  { name: 'Rosa', hex: '#F5A9D6' },
-  { name: 'Salmón', hex: '#FFAB91' },
-  { name: 'Melocotón', hex: '#F2977A' },
-].map((c) => ({ ...c, rgb: hexToRgb(c.hex), hsl: hexToHsl(c.hex) }));
 ---
 
 <Layout title="¡Nos casamos! — Adolfo & Diana">
@@ -175,7 +140,50 @@ const dressCodePalette = [
       </div>
     </section>
 
-    <!-- 3: Fecha y cuenta regresiva -->
+    <!-- 3: Nuestra historia (galería) -->
+    <section class="snap-section relative flex flex-col justify-center items-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img class="w-full h-full object-cover opacity-40" src="/images/gallery-setup.jpg" alt=""/>
+        <div class="absolute inset-0 bg-gradient-to-b from-soft-blush/95 via-soft-blush/80 to-soft-blush/95"></div>
+      </div>
+
+      <div class="z-20 text-center w-full space-y-7" data-reveal>
+        <div class="space-y-2 px-8">
+          <p class="font-['Work_Sans'] text-[11px] tracking-[0.25em] font-semibold text-secondary uppercase">Nuestra historia</p>
+          <h2 class="font-['Playfair_Display'] text-[32px] leading-[40px] text-on-surface italic">Así empezó todo</h2>
+        </div>
+        <p class="font-['Work_Sans'] text-[13px] leading-[20px] text-on-surface-variant px-10 max-w-xs mx-auto">
+          Un vistazo a los momentos que nos trajeron hasta aquí.
+        </p>
+
+        <div class="film-strip flex gap-5 overflow-x-auto px-10 py-2" style="scroll-snap-type: x proximity;">
+          {[
+            { src: '/images/gallery-flowers.jpg', caption: 'El comienzo' },
+            { src: '/images/gallery-together.jpg', caption: 'Nuestro sí' },
+            { src: '/images/gallery-arrival.jpg', caption: 'Frente al mar' },
+            { src: '/images/hero-beach.jpg', caption: 'La pregunta' },
+            { src: '/images/gallery-ring.jpg', caption: 'Para siempre' },
+            { src: '/images/gallery-kiss.jpg', caption: 'Un nuevo capítulo' },
+          ].map((photo, i) => (
+            <figure class="polaroid flex-shrink-0 w-[168px] bg-paper-white p-2.5 pb-5 shadow-card" style={`scroll-snap-align:center; --tilt:${[-3,2,-2,3,-4,2][i % 6]}deg;`}>
+              <div class="w-full aspect-square overflow-hidden">
+                <img class="w-full h-full object-cover" src={photo.src} alt={photo.caption} loading="lazy"/>
+              </div>
+              <figcaption class="font-['Playfair_Display'] italic text-[13px] text-on-surface text-center pt-3">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div class="flex justify-center items-center gap-2 text-outline opacity-70">
+          <span class="material-symbols-outlined text-[16px]">swipe</span>
+          <p class="font-['Work_Sans'] text-[10px] tracking-[0.2em] uppercase">Desliza</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4: Fecha y cuenta regresiva -->
     <section class="snap-section relative flex flex-col justify-center items-center p-8 bg-soft-blush">
       <div class="z-20 text-center w-full max-w-sm space-y-12" data-reveal>
         <div class="space-y-3">
@@ -204,7 +212,7 @@ const dressCodePalette = [
       </div>
     </section>
 
-    <!-- 4: Lugar -->
+    <!-- 5: Lugar -->
     <section class="snap-section relative flex flex-col justify-center items-center p-8 bg-surface">
       <div class="w-full max-w-sm z-20 space-y-6 glass-panel p-8 rounded-2xl shadow-card relative overflow-hidden" data-reveal>
         <div class="absolute top-0 right-0 w-32 h-32 bg-soft-blush rounded-bl-full -mr-16 -mt-16 opacity-50"></div>
@@ -227,38 +235,6 @@ const dressCodePalette = [
           <span class="material-symbols-outlined text-[18px]">map</span>
           Cómo llegar
         </a>
-      </div>
-    </section>
-
-    <!-- 5: Código de vestimenta -->
-    <section class="snap-section relative flex flex-col justify-center items-center p-8 bg-soft-blush">
-      <div class="z-20 text-center w-full max-w-sm space-y-8" data-reveal>
-        <div class="space-y-3">
-          <span class="material-symbols-outlined text-primary text-3xl block">checkroom</span>
-          <p class="font-['Work_Sans'] text-[11px] tracking-[0.25em] font-semibold text-secondary uppercase">Código de vestimenta</p>
-          <h2 class="font-['Playfair_Display'] text-[32px] leading-[40px] text-on-surface italic">Formal</h2>
-        </div>
-        <p class="font-['Work_Sans'] text-[14px] leading-[22px] text-on-surface-variant px-2">
-          Nos encantaría verte elegante. Si buscas inspiración, esta es la paleta de color de nuestra celebración.
-        </p>
-        <div class="w-8 h-px bg-outline-variant mx-auto"></div>
-        <div class="grid grid-cols-4 gap-x-3 gap-y-5">
-          {dressCodePalette.map((c) => (
-            <button
-              type="button"
-              class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition-transform duration-150 ease-out"
-              data-color-swatch
-              data-name={c.name}
-              data-hex={c.hex}
-              data-rgb={c.rgb}
-              data-hsl={c.hsl}
-              aria-haspopup="dialog"
-            >
-              <span class="w-9 h-9 rounded-full shadow-sm ring-1 ring-black/5" style={`background:${c.hex}`}></span>
-              <span class="font-['Work_Sans'] text-[9px] tracking-[0.08em] font-semibold text-outline uppercase">{c.name}</span>
-            </button>
-          ))}
-        </div>
       </div>
     </section>
 
@@ -286,34 +262,6 @@ const dressCodePalette = [
     {[0,1,2,3,4,5].map((i) => (
       <div class={`w-2 h-2 rounded-full transition-colors duration-300 indicator-dot ${i===0?'bg-primary':'bg-outline-variant'}`} data-index={i}/>
     ))}
-  </div>
-
-  <!-- Modal de valores de color -->
-  <div id="color-modal" class="fixed inset-0 z-[90] flex items-center justify-center px-6">
-    <div id="color-modal-backdrop" class="absolute inset-0"></div>
-    <div id="color-modal-card" role="dialog" aria-modal="true" aria-labelledby="color-modal-name"
-         class="relative w-full max-w-[280px] bg-paper-white rounded-2xl p-6 shadow-card">
-      <button id="color-modal-close" type="button" aria-label="Cerrar"
-              class="absolute top-3 right-3 cursor-pointer text-outline active:scale-95 transition-transform duration-150 ease-out">
-        <span class="material-symbols-outlined text-[20px]">close</span>
-      </button>
-      <div id="color-modal-swatch" class="w-full h-20 rounded-xl mb-4"></div>
-      <p id="color-modal-name" class="font-['Playfair_Display'] text-[20px] italic text-on-surface text-center mb-4"></p>
-      <dl class="space-y-2">
-        <div class="flex items-center justify-between">
-          <dt class="font-['Work_Sans'] text-[10px] tracking-[0.12em] font-semibold text-outline uppercase">Hex</dt>
-          <dd id="color-modal-hex" class="font-['Work_Sans'] text-[13px] text-on-surface-variant"></dd>
-        </div>
-        <div class="flex items-center justify-between">
-          <dt class="font-['Work_Sans'] text-[10px] tracking-[0.12em] font-semibold text-outline uppercase">RGB</dt>
-          <dd id="color-modal-rgb" class="font-['Work_Sans'] text-[13px] text-on-surface-variant"></dd>
-        </div>
-        <div class="flex items-center justify-between">
-          <dt class="font-['Work_Sans'] text-[10px] tracking-[0.12em] font-semibold text-outline uppercase">HSL</dt>
-          <dd id="color-modal-hsl" class="font-['Work_Sans'] text-[13px] text-on-surface-variant"></dd>
-        </div>
-      </dl>
-    </div>
   </div>
 
 </Layout>
@@ -416,6 +364,29 @@ const dressCodePalette = [
     #slash-intro.slashed { animation-duration: 0.15s; }
   }
 
+  /* ── Filmstrip de galería ── */
+  .film-strip {
+    scrollbar-width: none;
+  }
+  .film-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .polaroid {
+    transform: rotate(var(--tilt));
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .polaroid:active {
+    transform: rotate(0deg) scale(1.04) translateY(-4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .polaroid {
+      transition: none;
+    }
+    .polaroid:active {
+      transform: rotate(var(--tilt));
+    }
+  }
+
   /* ── Reveal de contenido por sección ── */
   [data-reveal] > * {
     opacity: 0;
@@ -440,47 +411,6 @@ const dressCodePalette = [
     }
   }
 
-  /* ── Modal de valores de color ── */
-  #color-modal {
-    pointer-events: none;
-  }
-  #color-modal[data-open="true"] {
-    pointer-events: auto;
-  }
-  #color-modal-backdrop {
-    background: rgba(27, 28, 27, 0.45);
-    opacity: 0;
-    transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  #color-modal[data-open="true"] #color-modal-backdrop {
-    opacity: 1;
-  }
-  #color-modal:not([data-open="true"]) #color-modal-backdrop {
-    transition-duration: 150ms;
-  }
-  #color-modal-card {
-    transform: scale(0.95);
-    opacity: 0;
-    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
-                opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  #color-modal[data-open="true"] #color-modal-card {
-    transform: scale(1);
-    opacity: 1;
-  }
-  #color-modal:not([data-open="true"]) #color-modal-card {
-    transition-duration: 150ms;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #color-modal-backdrop,
-    #color-modal-card {
-      transition: opacity 150ms ease;
-    }
-    #color-modal-card {
-      transform: none !important;
-    }
-  }
 </style>
 
 <script>
@@ -646,42 +576,5 @@ const dressCodePalette = [
   intro.addEventListener('touchend',   ()  => {
     drawing=false;
     if (!done) { setTimeout(() => ctx.clearRect(0,0,canvas.width,canvas.height), 280); pts=[]; }
-  });
-
-  // ── Modal de valores de color ──
-  const colorModal      = document.getElementById('color-modal') as HTMLDivElement;
-  const colorModalSwatch = document.getElementById('color-modal-swatch') as HTMLDivElement;
-  const colorModalName  = document.getElementById('color-modal-name') as HTMLParagraphElement;
-  const colorModalHex   = document.getElementById('color-modal-hex') as HTMLElement;
-  const colorModalRgb   = document.getElementById('color-modal-rgb') as HTMLElement;
-  const colorModalHsl   = document.getElementById('color-modal-hsl') as HTMLElement;
-  let lastFocusedSwatch: HTMLElement | null = null;
-
-  function openColorModal(btn: HTMLElement) {
-    lastFocusedSwatch = btn;
-    const { name, hex, rgb, hsl } = btn.dataset;
-    colorModalSwatch.style.background = hex ?? '';
-    colorModalName.textContent = name ?? '';
-    colorModalHex.textContent = (hex ?? '').toUpperCase();
-    colorModalRgb.textContent = `rgb(${rgb})`;
-    colorModalHsl.textContent = `hsl(${hsl})`;
-    colorModal.dataset.open = 'true';
-    sc.style.overflow = 'hidden';
-    document.getElementById('color-modal-close')?.focus();
-  }
-
-  function closeColorModal() {
-    colorModal.dataset.open = 'false';
-    sc.style.overflow = '';
-    lastFocusedSwatch?.focus();
-  }
-
-  document.querySelectorAll<HTMLElement>('[data-color-swatch]').forEach((btn) => {
-    btn.addEventListener('click', () => openColorModal(btn));
-  });
-  document.getElementById('color-modal-backdrop')?.addEventListener('click', closeColorModal);
-  document.getElementById('color-modal-close')?.addEventListener('click', closeColorModal);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && colorModal.dataset.open === 'true') closeColorModal();
   });
 </script>
