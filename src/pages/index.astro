@@ -135,7 +135,7 @@ import '../styles/global.css';
         <div class="w-10 h-px bg-outline-variant mx-auto"></div>
         <div class="space-y-1">
           <p class="font-['Work_Sans'] text-[11px] tracking-[0.2em] text-outline uppercase">Celebra con nosotros</p>
-          <p class="font-['Playfair_Display'] text-[20px] text-on-surface">nuestra ceremonia civil</p>
+          <p class="font-['Playfair_Display'] text-[20px] text-on-surface">Nuestra ceremonia civil</p>
         </div>
       </div>
     </section>
@@ -189,7 +189,7 @@ import '../styles/global.css';
         <div class="space-y-3">
           <p class="font-['Work_Sans'] text-[11px] tracking-[0.25em] font-semibold text-secondary uppercase">La fecha</p>
           <h2 class="font-['Playfair_Display'] text-[42px] leading-[48px] text-on-surface">Octubre 3</h2>
-          <p class="font-['Playfair_Display'] text-[18px] text-on-surface-variant italic">Sábado · 12:00 PM</p>
+          <p class="font-['Playfair_Display'] text-[18px] text-on-surface-variant italic">Sábado · 01:00 PM</p>
         </div>
         <div class="grid grid-cols-4 gap-4">
           <div class="flex flex-col items-center">
@@ -263,6 +263,13 @@ import '../styles/global.css';
       <div class={`w-2 h-2 rounded-full transition-colors duration-300 indicator-dot ${i===0?'bg-primary':'bg-outline-variant'}`} data-index={i}/>
     ))}
   </div>
+
+  <!-- Música de fondo -->
+  <audio id="bg-music" src="/audio/luna.mp3" loop preload="auto"></audio>
+  <button id="music-toggle" type="button" aria-pressed="false" aria-label="Reproducir música"
+          class="fixed top-4 right-4 z-50 w-11 h-11 rounded-full glass-panel flex items-center justify-center active:scale-90 transition-transform duration-150 ease-out">
+    <span id="music-toggle-icon" class="material-symbols-outlined text-primary text-[20px]">volume_off</span>
+  </button>
 
 </Layout>
 
@@ -364,6 +371,21 @@ import '../styles/global.css';
     #slash-intro.slashed { animation-duration: 0.15s; }
   }
 
+  /* ── Botón de música ── */
+  #music-toggle.is-playing {
+    animation: musicPulse 2.4s ease-out infinite;
+  }
+  @keyframes musicPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(237, 130, 149, 0.35); }
+    70%  { box-shadow: 0 0 0 12px rgba(237, 130, 149, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(237, 130, 149, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #music-toggle.is-playing {
+      animation: none;
+    }
+  }
+
   /* ── Filmstrip de galería ── */
   .film-strip {
     scrollbar-width: none;
@@ -426,6 +448,48 @@ import '../styles/global.css';
     (document.getElementById('seconds') as HTMLElement).textContent = pad(Math.floor((d % 6e4) / 1e3));
   }
   tick(); setInterval(tick, 1000);
+
+  // ── Música de fondo ──
+  const music       = document.getElementById('bg-music') as HTMLAudioElement;
+  const musicToggle = document.getElementById('music-toggle') as HTMLButtonElement;
+  const musicIcon   = document.getElementById('music-toggle-icon') as HTMLElement;
+  let musicEnabled  = true;
+
+  function syncMusicUI() {
+    const playing = !music.paused;
+    musicIcon.textContent = playing ? 'volume_up' : 'volume_off';
+    musicToggle.classList.toggle('is-playing', playing);
+    musicToggle.setAttribute('aria-pressed', String(playing));
+    musicToggle.setAttribute('aria-label', playing ? 'Pausar música' : 'Reproducir música');
+  }
+  music.addEventListener('play', syncMusicUI);
+  music.addEventListener('pause', syncMusicUI);
+
+  // Desbloquea el audio en la primera interacción (requisito de los navegadores)
+  const unlockEvents = ['touchstart', 'touchend', 'mousedown', 'click', 'keydown'] as const;
+  function unlockMusic() {
+    if (musicEnabled) music.play().catch(() => {});
+    unlockEvents.forEach((ev) => document.removeEventListener(ev, unlockMusic));
+  }
+  unlockEvents.forEach((ev) => document.addEventListener(ev, unlockMusic));
+
+  musicToggle.addEventListener('click', () => {
+    if (music.paused) {
+      musicEnabled = true;
+      music.play().catch(() => {});
+    } else {
+      musicEnabled = false;
+      music.pause();
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      music.pause();
+    } else if (musicEnabled) {
+      music.play().catch(() => {});
+    }
+  });
 
   // ── Reveal de secciones al entrar en viewport ──
   const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-reveal="hero"])');
